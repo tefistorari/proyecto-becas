@@ -2,6 +2,7 @@ package com.UTN_BECAS.Sistema_Becas.Postulaciones.Service;
 
 import com.UTN_BECAS.Sistema_Becas.Archivos.Model.TipoArchivo;
 import com.UTN_BECAS.Sistema_Becas.Archivos.Repository.ArchivoRepository;
+import com.UTN_BECAS.Sistema_Becas.Auth.Model.TipoUsuario;
 import com.UTN_BECAS.Sistema_Becas.Auth.Model.Usuario;
 import com.UTN_BECAS.Sistema_Becas.Auth.Repository.UsuarioRepository;
 import com.UTN_BECAS.Sistema_Becas.Convocatorias.Model.Convocatoria;
@@ -16,6 +17,7 @@ import com.UTN_BECAS.Sistema_Becas.Postulaciones.DTO.PostulacionResponse;
 import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.CategoriaBinid;
 import com.UTN_BECAS.Sistema_Becas.Convocatorias.Model.EstadoConvocatoria;
 import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.EstadoPostulacion;
+import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.TipoSolicitante;
 import com.UTN_BECAS.Sistema_Becas.Estudiantes.DTO.DatosPersonalesRequest;
 import com.UTN_BECAS.Sistema_Becas.Estudiantes.DTO.GrupoFamiliarRequest;
 import com.UTN_BECAS.Sistema_Becas.Estudiantes.DTO.MateriasACursarRequest;
@@ -77,6 +79,8 @@ public class PostulacionServiceImpl implements PostulacionService {
     public PostulacionResponse postularBaseBis(Long usuarioId, PostulacionBaseBisUnificadoRequest request) {
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado"));
+
+        validarQueNoSeaDocente(usuario);
 
         Convocatoria convocatoria = convocatoriaRepository.findById(request.getConvocatoriaId())
                 .orElseThrow(() -> new RecursoNoEncontradoException("Convocatoria no encontrada"));
@@ -197,6 +201,8 @@ public class PostulacionServiceImpl implements PostulacionService {
     public PostulacionResponse postularBinid(Long usuarioId, PostulacionBinidUnificadoRequest request) {
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("Usuario no encontrado"));
+
+        validarQueNoSeaDocente(usuario);
 
         Convocatoria convocatoria = convocatoriaRepository.findById(request.getConvocatoriaId())
                 .orElseThrow(() -> new RecursoNoEncontradoException("Convocatoria no encontrada"));
@@ -354,6 +360,15 @@ public class PostulacionServiceImpl implements PostulacionService {
         carreraInvestigador.setCategoriaSolicitada(request.getCategoriaSolicitada());
         carreraInvestigador.setMateria(request.getMateria());
         carreraInvestigador.setCarreraGrado(request.getCarreraGrado());
+        TipoSolicitante tipo = request.getTipoSolicitante();
+
+        if (usuario.getTipoUsuario() == TipoUsuario.DOCENTE) {
+            tipo = TipoSolicitante.DOCENTE;
+        } else if (tipo == TipoSolicitante.DOCENTE) {
+            throw new ReglaDeNegocioException("Solo los docentes pueden postularse como Docente");
+        }
+
+        carreraInvestigador.setTipoSolicitante(tipo);
         carreraInvestigadorRepository.save(carreraInvestigador);
 
         return PostulacionMapper.toResponse(postulacion, carreraInvestigador);
@@ -594,5 +609,12 @@ public class PostulacionServiceImpl implements PostulacionService {
             response.setEstado(EstadoPostulacion.PENDIENTE);
         }
         return response;
+    }
+
+    private void validarQueNoSeaDocente(Usuario usuario) {
+        if (usuario.getTipoUsuario() == TipoUsuario.DOCENTE) {
+            throw new ReglaDeNegocioException(
+                    "Los docentes solo pueden postularse a Carrera Investigador");
+        }
     }
 }

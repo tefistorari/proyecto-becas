@@ -59,6 +59,14 @@ export class AuthService {
         return this.currentUser()?.rol === 'ALUMNO';
     }
 
+    esDocente(): boolean {
+        return this.currentUser()?.tipoUsuario === 'DOCENTE';
+    }
+
+    esEstudiante(): boolean {
+        return this.currentUser()?.tipoUsuario === 'ESTUDIANTE';
+    }
+
     private saveSession(response: AuthResponse): void {
         localStorage.setItem("token", response.token);
 

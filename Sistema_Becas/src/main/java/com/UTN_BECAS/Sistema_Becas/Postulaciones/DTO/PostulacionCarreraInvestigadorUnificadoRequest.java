@@ -3,6 +3,8 @@ package com.UTN_BECAS.Sistema_Becas.Postulaciones.DTO;
 import com.UTN_BECAS.Sistema_Becas.Estudiantes.DTO.DatosPersonalesRequest;
 import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.CarreraGrado;
 import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.CategoriaInvestigador;
+import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.TipoSolicitante;
+
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -26,6 +28,9 @@ public class PostulacionCarreraInvestigadorUnificadoRequest {
 
     @NotNull(message = "La carrera es obligatoria")
     private CarreraGrado carreraGrado;
+
+    @NotNull(message = "El tipo de solicitante es obligatorio")
+    private TipoSolicitante tipoSolicitante;
 
     public PostulacionCarreraInvestigadorUnificadoRequest (){
     }
@@ -77,4 +82,10 @@ public class PostulacionCarreraInvestigadorUnificadoRequest {
     public void setCarreraGrado(CarreraGrado carreraGrado) {
         this.carreraGrado = carreraGrado;
     }
+
+    public TipoSolicitante getTipoSolicitante() { 
+        return tipoSolicitante; 
+    
+    }
+public void setTipoSolicitante(TipoSolicitante tipoSolicitante) { this.tipoSolicitante = tipoSolicitante; }
 }

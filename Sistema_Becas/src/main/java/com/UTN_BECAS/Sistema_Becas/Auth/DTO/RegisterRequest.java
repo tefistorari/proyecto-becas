@@ -17,7 +17,7 @@ public class RegisterRequest {
     @Email(message = "El email no tiene un formato valido")
     @Pattern(
         regexp = "(?i)^[A-Za-z0-9._%+-]+@(estudiante|docentes)\\.mdp\\.utn\\.edu\\.ar$",
-        message = "Solo se permiten correos @estudiante.mdp.utn.edu.ar o @docentes.mdp.utn.edu.ar"
+        message = "El correo no es válido para registrarse. Usá tu correo institucional."
     )
     private String email;
 

@@ -60,6 +60,7 @@ public class PostulacionMapper {
             carreraResponse.setCategoriaSolicitada(carreraInvestigador.getCategoriaSolicitada());
             carreraResponse.setMateria(carreraInvestigador.getMateria());
             carreraResponse.setCarreraGrado(carreraInvestigador.getCarreraGrado());
+            carreraResponse.setTipoSolicitante(carreraInvestigador.getTipoSolicitante());
             response.setBecaCarreraInvestigador(carreraResponse);
         }
         return response;

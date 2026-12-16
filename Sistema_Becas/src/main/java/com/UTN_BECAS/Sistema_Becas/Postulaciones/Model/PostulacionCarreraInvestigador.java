@@ -2,6 +2,8 @@ package com.UTN_BECAS.Sistema_Becas.Postulaciones.Model;
 
 import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.CarreraGrado;
 import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.CategoriaInvestigador;
+import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.TipoSolicitante;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -30,6 +32,10 @@ public class PostulacionCarreraInvestigador {
     @Enumerated(EnumType.STRING)
     @Column(name = "carrera_grado", nullable = false)
     private CarreraGrado carreraGrado;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "tipo_solicitante", nullable = false)
+    private TipoSolicitante tipoSolicitante;
 
     public PostulacionCarreraInvestigador(){}
 
@@ -91,6 +97,14 @@ public class PostulacionCarreraInvestigador {
 
     public void setCarreraGrado(CarreraGrado carreraGrado) {
         this.carreraGrado = carreraGrado;
+    }
+
+    public TipoSolicitante getTipoSolicitante() { 
+        return tipoSolicitante; 
+    }
+    
+    public void setTipoSolicitante(TipoSolicitante tipoSolicitante) { 
+        this.tipoSolicitante = tipoSolicitante; 
     }
 
     @Override

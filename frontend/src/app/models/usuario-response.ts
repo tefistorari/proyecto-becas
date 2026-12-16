@@ -1,4 +1,5 @@
 import { Rol } from "./rol";
+import { TipoUsuario } from "./tipo-usuario";
 
 export interface UsuarioResponse {
     id: number;
@@ -6,4 +7,5 @@ export interface UsuarioResponse {
     apellido: string;
     email: string;
     rol: Rol;
+    tipoUsuario: TipoUsuario | null;
 }

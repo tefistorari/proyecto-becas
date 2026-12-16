@@ -1,6 +1,7 @@
 package com.UTN_BECAS.Sistema_Becas.Postulaciones.DTO;
 
 import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.CategoriaInvestigador;
+import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.TipoSolicitante;
 import com.UTN_BECAS.Sistema_Becas.Postulaciones.Enums.CarreraGrado;
 
 public class PostulacionCarreraInvestigadorResponse {
@@ -9,6 +10,7 @@ public class PostulacionCarreraInvestigadorResponse {
     private CategoriaInvestigador categoriaSolicitada;
     private String materia;
     private CarreraGrado carreraGrado;
+    private TipoSolicitante tipoSolicitante;
 
     public PostulacionCarreraInvestigadorResponse() {
     }
@@ -24,4 +26,7 @@ public class PostulacionCarreraInvestigadorResponse {
 
     public CarreraGrado getCarreraGrado() { return carreraGrado; }
     public void setCarreraGrado(CarreraGrado carreraGrado) { this.carreraGrado = carreraGrado; }
+
+    public TipoSolicitante getTipoSolicitante() { return tipoSolicitante; }
+    public void setTipoSolicitante(TipoSolicitante tipoSolicitante) { this.tipoSolicitante = tipoSolicitante; }
 }

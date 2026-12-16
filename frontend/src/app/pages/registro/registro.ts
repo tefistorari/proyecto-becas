@@ -21,7 +21,11 @@ export class Registro {
 
     nombre: ['', Validators.required],
     apellido: ['', Validators.required],
-    email: ['',[Validators.required, Validators.email]],
+    email: ['', [
+      Validators.required,
+      Validators.email,
+      Validators.pattern(/^[A-Za-z0-9._%+-]+@(estudiante|docentes)\.mdp\.utn\.edu\.ar$/i)
+    ]],
     password: ['',[Validators.required,Validators.minLength(8)]],
     confirmarPassword: ['', Validators.required]
   }, {validators: passwordsMatchValidator()});
@@ -47,19 +51,20 @@ export class Registro {
         } else {
 
           this.router.navigate(['/alumno/dashboard']);
-          
+
         }
-      }, 
+      },
       error: (err) => {
 
         console.error("Error al registrar usuario", err);
 
         this.errorMessage.set(
-          err.error?.error ?? 
+        err.error?.error ??
+        err.error?.email ??
           'Ocurrió un error al registrarse.'
         );
       }
-      
+
     });
 
   }
