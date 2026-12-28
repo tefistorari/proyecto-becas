@@ -547,6 +547,55 @@
 
 
 /* =========================
+   RESULTADOS DE ALUMNOS
+   ========================= */
+
+.search-results {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.student-result {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 0.7rem;
+}
+
+.student-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.student-name {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.student-email {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-all;
+}
+
+.view-profile {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 0.72rem;
+}
+
+
+/* =========================
    RESPONSIVE
    ========================= */
 
