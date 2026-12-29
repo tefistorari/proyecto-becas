@@ -17,6 +17,7 @@ import { CambioPassword } from './pages/cambio-password/cambio-password';
 import { FormCarreraInvestigador } from './pages/alumno/postular/form-carrera-investigador/form-carrera-investigador';
 import { authGuard } from './guards/auth-guard';
 import { roleGuard } from './guards/role-guard';
+import { noDocenteGuard } from './guards/no-docente-guard';
 
 export const routes: Routes = [
     // No auth
@@ -31,9 +32,9 @@ export const routes: Routes = [
     { path: 'alumno/dashboard', component: DashboardAlumno, canActivate: [authGuard, roleGuard('ALUMNO')] },
     { path: 'alumno/perfil', component: Perfil, canActivate: [authGuard, roleGuard('ALUMNO')] },
     { path: 'alumno/mis-postulaciones', component: MisPostulaciones, canActivate: [authGuard, roleGuard('ALUMNO')] },
-    { path: 'alumno/postular/base/:convocatoriaId', component: FormularioBase, canActivate: [authGuard, roleGuard('ALUMNO')] },
-    { path: 'alumno/postular/bis/:convocatoriaId', component: FormularioBis, canActivate: [authGuard, roleGuard('ALUMNO')] },
-    { path: 'alumno/postular/binid/:convocatoriaId', component: FormularioBinid, canActivate: [authGuard, roleGuard('ALUMNO')] },
+    { path: 'alumno/postular/base/:convocatoriaId', component: FormularioBase, canActivate: [authGuard, roleGuard('ALUMNO'), noDocenteGuard] },
+    { path: 'alumno/postular/bis/:convocatoriaId', component: FormularioBis, canActivate: [authGuard, roleGuard('ALUMNO'), noDocenteGuard] },
+    { path: 'alumno/postular/binid/:convocatoriaId', component: FormularioBinid, canActivate: [authGuard, roleGuard('ALUMNO'), noDocenteGuard] },
     { path: 'alumno/postular/carrera-investigador/:convocatoriaId', component: FormCarreraInvestigador, canActivate: [authGuard, roleGuard('ALUMNO')] },
 
     // Auth y ADMIN

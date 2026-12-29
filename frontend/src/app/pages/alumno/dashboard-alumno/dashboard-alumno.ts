@@ -34,7 +34,10 @@ export class DashboardAlumno implements OnInit {
     this.convocatoriaService.listarAbiertas()
       .subscribe({
         next: (convocatorias) => {
-          this.convocatoriasAbiertas.set(convocatorias);
+                    const visibles = this.authService.esDocente()
+            ? convocatorias.filter(c => c.beca.tipoBeca === TipoBeca.CARRERA_INVESTIGADOR)
+            : convocatorias;
+          this.convocatoriasAbiertas.set(visibles);
         },
         error: (error) => {
           console.error(

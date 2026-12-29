@@ -254,10 +254,23 @@
       <div class="grid-campos">
 
         <div class="campo">
+          <label>Tipo de solicitante</label>
+          <select formControlName="tipoSolicitante">
+            <option [ngValue]="null" disabled>Seleccioná una opción...</option>
+            @for (t of tiposSolicitante; track t) {
+            <option [value]="t">{{ tipoSolicitanteDescripcion[t] }}</option>
+            }
+          </select>
+          @if (campoInvalido('tipoSolicitante')) {
+          <span class="campo-error">Campo obligatorio</span>
+          }
+        </div>
+
+        <div class="campo">
           <label>Categoría Actual <span class="campo-opcional">(opcional — si es tu primera postulación dejá sin
               seleccionar)</span></label>
           <select formControlName="categoriaActual">
-            <option [value]="null">Sin categoría (primera postulación)</option>
+            <option [ngValue]="null">Sin categoría (primera postulación)</option>
             @for (c of categoriasInvestigador; track c) {
             <option [value]="c">{{ categoriaInvestigadorDescripcion[c] }}</option>
             }

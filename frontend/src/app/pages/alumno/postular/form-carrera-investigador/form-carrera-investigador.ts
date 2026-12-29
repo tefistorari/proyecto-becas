@@ -10,6 +10,7 @@ import { Genero } from '../../../../models/genero';
 import { TipoDocumento } from '../../../../models/tipo-documento';
 import { CarreraGrado } from '../../../../models/carrera-grado';
 import { CategoriaInvestigador, CategoriaInvestigadorDescripcion } from '../../../../models/categoria-investigador';
+import { TipoSolicitante, TipoSolicitanteDescripcion } from '../../../../models/tipo-solicitante';
 import { PostulacionCarreraInvestigadorRequest } from '../../../../models/postulacion-carrera-investigador-request';
 import { UbicacionService } from '../../../../services/ubicacion-service';
 import { firstValueFrom } from 'rxjs';
@@ -63,11 +64,16 @@ export class FormCarreraInvestigador implements OnInit {
   generos = Object.values(Genero);
   categoriasInvestigador = Object.values(CategoriaInvestigador);
   carrerasGrado = Object.values(CarreraGrado);
+    tiposSolicitante: TipoSolicitante[] = this.authService.esDocente()
+    ? [TipoSolicitante.DOCENTE]
+    : [TipoSolicitante.ESTUDIANTE, TipoSolicitante.GRADUADO];
+  tipoSolicitanteDescripcion = TipoSolicitanteDescripcion;
   categoriaInvestigadorDescripcion = CategoriaInvestigadorDescripcion;
 
   ngOnInit(): void {
     this.convocatoriaId = Number(this.route.snapshot.paramMap.get('convocatoriaId'));
     this.inicializarForm();
+    this.configurarTipoSolicitante();
     this.cargarNombreUsuario();
     this.configurarValidacionesCondicionales();
     this.configurarCambioCarrera();
@@ -80,6 +86,13 @@ export class FormCarreraInvestigador implements OnInit {
       dpNombre: usuario?.nombre ?? '',
       dpApellido: usuario?.apellido ?? '',
     });
+  }
+
+    private configurarTipoSolicitante(): void {
+    if (this.authService.esDocente()) {
+      this.form.patchValue({ tipoSolicitante: TipoSolicitante.DOCENTE });
+      this.form.get('tipoSolicitante')?.disable();
+    }
   }
 
   inicializarForm(): void {
@@ -110,6 +123,7 @@ export class FormCarreraInvestigador implements OnInit {
       domicilioFamiliarLocalidad: [''],
 
       // Datos CarreraInvestigador
+      tipoSolicitante: [null as TipoSolicitante | null, Validators.required],
       categoriaActual: [null as CategoriaInvestigador | null],
       categoriaSolicitada: [null as CategoriaInvestigador | null, Validators.required],
       carreraGrado: [null as CarreraGrado | null, Validators.required],
@@ -307,6 +321,7 @@ export class FormCarreraInvestigador implements OnInit {
       },
       categoriaActual: v.categoriaActual || null,
       categoriaSolicitada: v.categoriaSolicitada,
+      tipoSolicitante: v.tipoSolicitante,
       carreraGrado: v.carreraGrado,
       materia: v.materia,
     };

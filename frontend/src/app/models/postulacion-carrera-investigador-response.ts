@@ -1,4 +1,5 @@
 import { CarreraGrado } from "./carrera-grado";
+import { TipoSolicitante } from "./tipo-solicitante";
 import { CategoriaInvestigador } from "./categoria-investigador";
 
 export interface PostulacionCarreraInvestigadorResponse {
@@ -6,4 +7,5 @@ export interface PostulacionCarreraInvestigadorResponse {
     categoriaSolicitada: CategoriaInvestigador;
     materia: string;
     carreraGrado: CarreraGrado;
+    tipoSolicitante: TipoSolicitante;
 }
